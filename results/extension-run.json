@@ -1,0 +1,16 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c <prt.integrity.run_with_receipt([environment/.venv/bin/python, scripts/run_extension.py], results/extension-run-1/receipt-1.json.gz, timeout=14400)>",
+ "started": "2026-12-05T18:26:25+0530",
+ "finished": "2026-12-05T18:33:54+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-run-1/results.json",
+  "results/extension-run-1/progress.jsonl",
+  "results/extension-run-1/receipt-1.json.gz",
+  "results/extension-run-1/heavy.log"
+ ],
+ "receipts": 1,
+ "note": "started is when the command was issued and includes waiting for the shared heavy lock; the receipt records 188.455 s for the run itself",
+ "outcome": "H1 diversity"
+}

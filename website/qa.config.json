@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["convnextv2-grn-viewer"],
+  "steps": [
+    {"name": "select a church image", "actions": [{"select": ["#case", "n03028079/ILSVRC2012_val_00016542.JPEG"]}], "expect": [{"text": ["#case-facts", "church"]}, {"count": ["#ladder svg .rung", 12]}]},
+    {"name": "switch to the mechanism view", "actions": [{"click": "input[name=view][value=mechanism]"}], "expect": [{"text": ["#ladder-caption", "GRN input"]}]},
+    {"name": "pin and compare with a tench image", "actions": [{"click": "#pin"}, {"select": ["#case", "n01440764/ILSVRC2012_val_00029930.JPEG"]}], "expect": [{"text": ["#compare", "Compared with"]}, {"text": ["#pin", "Clear comparison"]}]},
+    {"name": "open methods", "actions": [{"click": ".disclosures details:nth-of-type(2) summary"}], "expect": [{"visible": ".disclosures details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

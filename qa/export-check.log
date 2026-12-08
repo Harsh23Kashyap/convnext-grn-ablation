@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/convnextv2-grn-case-ILSVRC2012_val_00029930.json"
+exit 0
+export check PASS n01440764/ILSVRC2012_val_00029930.JPEG
+

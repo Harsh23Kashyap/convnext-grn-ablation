@@ -1,0 +1,53 @@
+{
+  "paper": {
+    "title": "ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders",
+    "version": "arXiv 2301.00808v1",
+    "url": "https://arxiv.org/abs/2301.00808v1",
+    "pdf_sha256": "5159ce5ca776a93330cd5184fd2b395b9cf698d4762f8a0311785d6acfd9e3d5"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 Fully Convolutional Masked Autoencoder (with Table 1 and Figure 2)",
+    "4 Global Response Normalization (with Figures 3, 4, 5, Table 2 and Algorithm 1)",
+    "5 ImageNet Experiments (Table 3 co-design, Table 4 MIM comparison)",
+    "B Complete comparisons with V1 (IN-1K fine-tuning table by model size)",
+    "C Further Analyses (sparse encoding efficiency, class selectivity index)",
+    "D Additional Experiments (GRN component analysis table, masking ratio)"
+  ],
+  "pages_total": 15,
+  "pages_read": 9,
+  "pages_skimmed": 6,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 11, 12],
+  "pages_skimmed_list": [8, 9, 10, 13, 14, 15],
+  "figures_total": 8,
+  "figures_inspected": [
+    {"figure": "Figure 4 feature cosine distance (figs/post_gelu_c_sim_all.pdf)", "how": "rendered to PNG and viewed"},
+    {"figure": "Figure 5 ConvNeXt block designs (figs/block_cfg.pdf)", "how": "rendered to PNG and viewed"}
+  ],
+  "code": {
+    "repo": "https://github.com/huggingface/pytorch-image-models",
+    "commit": "1fe0e65de3e52ecf83cd4bcc997d2c3abd9232cc",
+    "license": "Apache-2.0",
+    "files_read": [
+      {"path": "timm/layers/grn.py", "lines": 47},
+      {"path": "timm/layers/mlp.py (GlobalResponseNormMlp, lines 251 to 290)", "lines": 40},
+      {"path": "timm/models/convnext.py (ConvNeXtBlock, lines 123 to 225; V2 model configs, lines 1344 to 1406)", "lines": 166},
+      {"path": "facebookresearch/ConvNeXt-V2@2553895753323c6fe0b2bf390683f5ea358a42b9 models/utils.py (GRN, lines 105 to 116)", "lines": 12}
+    ]
+  },
+  "excluded": [
+    {"path": "Section 6 Transfer Learning (COCO, ADE20K)", "reason": "not the reproduced result; skimmed only"},
+    {"path": "Appendix A implementation details and training recipes", "reason": "training is out of reach on a CPU; skimmed only"},
+    {"path": "Figures 1, 2, 3 and appendix figures (sparse_eff, cls_index, mask_ratio)", "reason": "read through captions only; not rendered"},
+    {"path": "FCMAE pre-training code (sparse convolution encoder, MinkowskiEngine)", "reason": "pre-training is not reproduced"}
+  ],
+  "open_questions": [
+    "No FCMAE pre-trained ConvNeXt V1 checkpoint is released, so the collapsed curve in Figure 4 cannot be measured from public weights.",
+    "Figure 4 is for ConvNeXt-Base; the paper gives no cosine distance curve for Atto.",
+    "Figure 4 has no tabulated values and no error bars; values can only be read off the plot.",
+    "The figure file name (post_gelu_c_sim_all) suggests features are taken after GELU in the expansion MLP; the text says 'high-dimensional features from each layer'. Whether V2 features are taken before or after GRN is not stated."
+  ]
+}

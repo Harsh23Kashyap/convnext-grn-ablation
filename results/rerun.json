@@ -1,0 +1,46 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked venv (environment/uv.lock), no new build; bytecode writing off, pycache redirected to private/tmp, HF hub offline, torch inductor caches off",
+ "commands": [
+  "mkdir -p private/tmp/pycprefix results/rerun-1 && PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=private/tmp/pycprefix HF_HUB_OFFLINE=1 TORCHINDUCTOR_FORCE_DISABLE_CACHES=1 python3 -m prt heavy -- environment/.venv/bin/python -B scripts/rerun_clean.py",
+  "environment/.venv/bin/python -B validate/compare_rerun.py"
+ ],
+ "original": "results/extension-run-1/results.json",
+ "rerun": "results/rerun-1/results.json",
+ "compared": [
+  "rows[].file",
+  "rows[].target",
+  "rows[].pred_on",
+  "rows[].pred_off",
+  "rows[].cos_on_blocks",
+  "rows[].cos_off_blocks",
+  "rows[].grn_in_out",
+  "summary.primary_cos_on_minus_off",
+  "summary.mechanism_grn_out_minus_in",
+  "summary.top1",
+  "summary.outcome",
+  "summary.cohort"
+ ],
+ "excluded_fields": [
+  "summary.seconds"
+ ],
+ "tolerances": {
+  "exact": [
+   "rows[].file",
+   "rows[].target",
+   "rows[].pred_on",
+   "rows[].pred_off",
+   "summary.top1",
+   "summary.outcome",
+   "summary.cohort"
+  ],
+  "abs": 1e-06
+ },
+ "rows_compared": 50,
+ "max_abs_float_difference": 0.0,
+ "outcome_original": "H1 diversity",
+ "outcome_rerun": "H1 diversity",
+ "matched": true,
+ "n_differences": 0,
+ "differences": []
+}

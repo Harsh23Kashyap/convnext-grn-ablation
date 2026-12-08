@@ -1,0 +1,501 @@
+{
+ "slice": "first 5 images per class by sorted file name",
+ "n_images": 50,
+ "files": [
+  "n01440764/ILSVRC2012_val_00009111.JPEG",
+  "n01440764/ILSVRC2012_val_00009191.JPEG",
+  "n01440764/ILSVRC2012_val_00017472.JPEG",
+  "n01440764/ILSVRC2012_val_00017700.JPEG",
+  "n01440764/ILSVRC2012_val_00021740.JPEG",
+  "n02102040/ILSVRC2012_val_00004650.JPEG",
+  "n02102040/ILSVRC2012_val_00007032.JPEG",
+  "n02102040/ILSVRC2012_val_00008162.JPEG",
+  "n02102040/ILSVRC2012_val_00014280.JPEG",
+  "n02102040/ILSVRC2012_val_00016582.JPEG",
+  "n02979186/ILSVRC2012_val_00008651.JPEG",
+  "n02979186/ILSVRC2012_val_00020400.JPEG",
+  "n02979186/ILSVRC2012_val_00028911.JPEG",
+  "n02979186/ILSVRC2012_val_00035160.JPEG",
+  "n02979186/ILSVRC2012_val_00035482.JPEG",
+  "n03000684/ILSVRC2012_val_00004262.JPEG",
+  "n03000684/ILSVRC2012_val_00007460.JPEG",
+  "n03000684/ILSVRC2012_val_00011170.JPEG",
+  "n03000684/ILSVRC2012_val_00011951.JPEG",
+  "n03000684/ILSVRC2012_val_00017801.JPEG",
+  "n03028079/ILSVRC2012_val_00003351.JPEG",
+  "n03028079/ILSVRC2012_val_00003682.JPEG",
+  "n03028079/ILSVRC2012_val_00004912.JPEG",
+  "n03028079/ILSVRC2012_val_00007400.JPEG",
+  "n03028079/ILSVRC2012_val_00010770.JPEG",
+  "n03394916/ILSVRC2012_val_00001492.JPEG",
+  "n03394916/ILSVRC2012_val_00003620.JPEG",
+  "n03394916/ILSVRC2012_val_00004301.JPEG",
+  "n03394916/ILSVRC2012_val_00007921.JPEG",
+  "n03394916/ILSVRC2012_val_00009651.JPEG",
+  "n03417042/ILSVRC2012_val_00002210.JPEG",
+  "n03417042/ILSVRC2012_val_00006922.JPEG",
+  "n03417042/ILSVRC2012_val_00008430.JPEG",
+  "n03417042/ILSVRC2012_val_00022172.JPEG",
+  "n03417042/ILSVRC2012_val_00024560.JPEG",
+  "n03425413/ILSVRC2012_val_00000732.JPEG",
+  "n03425413/ILSVRC2012_val_00001432.JPEG",
+  "n03425413/ILSVRC2012_val_00004452.JPEG",
+  "n03425413/ILSVRC2012_val_00004860.JPEG",
+  "n03425413/ILSVRC2012_val_00007471.JPEG",
+  "n03445777/ILSVRC2012_val_00008161.JPEG",
+  "n03445777/ILSVRC2012_val_00009902.JPEG",
+  "n03445777/ILSVRC2012_val_00011431.JPEG",
+  "n03445777/ILSVRC2012_val_00011581.JPEG",
+  "n03445777/ILSVRC2012_val_00014102.JPEG",
+  "n03888257/ILSVRC2012_val_00001440.JPEG",
+  "n03888257/ILSVRC2012_val_00002990.JPEG",
+  "n03888257/ILSVRC2012_val_00006561.JPEG",
+  "n03888257/ILSVRC2012_val_00009370.JPEG",
+  "n03888257/ILSVRC2012_val_00010460.JPEG"
+ ],
+ "curves": {
+  "v2_fcmae": {
+   "mean": [
+    0.19249143886787656,
+    0.14999145907293576,
+    0.06865699236171059,
+    0.1936186449039961,
+    0.07552097411867154,
+    0.06977517763873281,
+    0.08712313634601689,
+    0.12927295588798368,
+    0.09395120787797964,
+    0.07610878839433989,
+    0.06069143453418167,
+    0.05229871854460076
+   ],
+   "sd": [
+    0.039459912071012196,
+    0.03167606593321753,
+    0.015904062513640363,
+    0.029934121865321236,
+    0.015303761086941127,
+    0.013698311041908308,
+    0.011469728888339385,
+    0.018844887739201045,
+    0.01540774011183983,
+    0.013636854771497994,
+    0.016855957184154835,
+    0.013978746287837775
+   ]
+  },
+  "v1_sup": {
+   "mean": [
+    0.3617096866826236,
+    0.3157494984609777,
+    0.4314191869564331,
+    0.4020909329951007,
+    0.2977901594164621,
+    0.3625861787623251,
+    0.378005019313154,
+    0.35517142791400497,
+    0.31203008531082266,
+    0.31936009654183545,
+    0.26831501194210455,
+    0.22418593613733884
+   ],
+   "sd": [
+    0.02739176261098901,
+    0.06602302735027864,
+    0.023954683419962687,
+    0.033509821675306556,
+    0.04347859813042215,
+    0.024647267240001717,
+    0.026333367531101937,
+    0.031497631634314786,
+    0.03777811406604242,
+    0.039396885216718795,
+    0.042683462519805954,
+    0.05661968108803103
+   ]
+  },
+  "vit_mae": {
+   "mean": [
+    0.49135152449119857,
+    0.3657523925574345,
+    0.38630568222554684,
+    0.40499651582355595,
+    0.3910746710454061,
+    0.38574715254742314,
+    0.38490263431588667,
+    0.3598169539345848,
+    0.3728870083237928,
+    0.3697110075069482,
+    0.3755272482124248,
+    0.3576077847520679
+   ],
+   "sd": [
+    0.004922696787186979,
+    0.026777719315589307,
+    0.026493888181106495,
+    0.02319255708318889,
+    0.0188659955648768,
+    0.018074921579936468,
+    0.018693900483375752,
+    0.01794519259510207,
+    0.019619889525846836,
+    0.02563997692255936,
+    0.028311800380572787,
+    0.02807957258509658
+   ]
+  }
+ },
+ "grn_ablation_dev": [
+  {
+   "file": "n01440764/ILSVRC2012_val_00009111.JPEG",
+   "cos_on": 0.3469690252054119,
+   "cos_off": 0.08489828130230292,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n01440764/ILSVRC2012_val_00009191.JPEG",
+   "cos_on": 0.3624831418826628,
+   "cos_off": 0.089081072280842,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n01440764/ILSVRC2012_val_00017472.JPEG",
+   "cos_on": 0.31699801727720456,
+   "cos_off": 0.07634389231652326,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n01440764/ILSVRC2012_val_00017700.JPEG",
+   "cos_on": 0.3523838310590754,
+   "cos_off": 0.09132143044143376,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n01440764/ILSVRC2012_val_00021740.JPEG",
+   "cos_on": 0.38035942332651307,
+   "cos_off": 0.09209008880039138,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02102040/ILSVRC2012_val_00004650.JPEG",
+   "cos_on": 0.3921797074005687,
+   "cos_off": 0.09528226121324716,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02102040/ILSVRC2012_val_00007032.JPEG",
+   "cos_on": 0.38499197705743776,
+   "cos_off": 0.08697027687263242,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02102040/ILSVRC2012_val_00008162.JPEG",
+   "cos_on": 0.3992526369004515,
+   "cos_off": 0.09408662743223571,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02102040/ILSVRC2012_val_00014280.JPEG",
+   "cos_on": 0.33637889840270474,
+   "cos_off": 0.07804015686107398,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02102040/ILSVRC2012_val_00016582.JPEG",
+   "cos_on": 0.37189830713740896,
+   "cos_off": 0.08668385719289672,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02979186/ILSVRC2012_val_00008651.JPEG",
+   "cos_on": 0.2735502903055021,
+   "cos_off": 0.07497725362615115,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n02979186/ILSVRC2012_val_00020400.JPEG",
+   "cos_on": 0.26575293839466935,
+   "cos_off": 0.06602796715198427,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n02979186/ILSVRC2012_val_00028911.JPEG",
+   "cos_on": 0.3467676963069743,
+   "cos_off": 0.08586137953583012,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n02979186/ILSVRC2012_val_00035160.JPEG",
+   "cos_on": 0.38657732118337057,
+   "cos_off": 0.08898057558622531,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n02979186/ILSVRC2012_val_00035482.JPEG",
+   "cos_on": 0.3449327245873511,
+   "cos_off": 0.07750930902617124,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03000684/ILSVRC2012_val_00004262.JPEG",
+   "cos_on": 0.3663635831670053,
+   "cos_off": 0.08967816763410345,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03000684/ILSVRC2012_val_00007460.JPEG",
+   "cos_on": 0.3148150157007742,
+   "cos_off": 0.07576583376241107,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03000684/ILSVRC2012_val_00011170.JPEG",
+   "cos_on": 0.3492412503959082,
+   "cos_off": 0.08582405868425647,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03000684/ILSVRC2012_val_00011951.JPEG",
+   "cos_on": 0.3314882969859972,
+   "cos_off": 0.0896010860700512,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03000684/ILSVRC2012_val_00017801.JPEG",
+   "cos_on": 0.37030522437209457,
+   "cos_off": 0.09554742777453362,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03028079/ILSVRC2012_val_00003351.JPEG",
+   "cos_on": 0.3647002680220251,
+   "cos_off": 0.09144980461731718,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03028079/ILSVRC2012_val_00003682.JPEG",
+   "cos_on": 0.33342440324645617,
+   "cos_off": 0.10726010339342822,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03028079/ILSVRC2012_val_00004912.JPEG",
+   "cos_on": 0.3268976333092342,
+   "cos_off": 0.07571737112524325,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03028079/ILSVRC2012_val_00007400.JPEG",
+   "cos_on": 0.31561453351245705,
+   "cos_off": 0.07875310149983478,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03028079/ILSVRC2012_val_00010770.JPEG",
+   "cos_on": 0.28029284232029883,
+   "cos_off": 0.07911151111445616,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03394916/ILSVRC2012_val_00001492.JPEG",
+   "cos_on": 0.3732766354521211,
+   "cos_off": 0.09311548537889536,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03394916/ILSVRC2012_val_00003620.JPEG",
+   "cos_on": 0.36617477766341144,
+   "cos_off": 0.09365601500835137,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03394916/ILSVRC2012_val_00004301.JPEG",
+   "cos_on": 0.3718175676127264,
+   "cos_off": 0.10157861858998202,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03394916/ILSVRC2012_val_00007921.JPEG",
+   "cos_on": 0.3906632652415125,
+   "cos_off": 0.09566636248811355,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03394916/ILSVRC2012_val_00009651.JPEG",
+   "cos_on": 0.39211067704358876,
+   "cos_off": 0.09394967911152279,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03417042/ILSVRC2012_val_00002210.JPEG",
+   "cos_on": 0.31054356761909946,
+   "cos_off": 0.06835638316021726,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03417042/ILSVRC2012_val_00006922.JPEG",
+   "cos_on": 0.3405066236525695,
+   "cos_off": 0.0974864022275523,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03417042/ILSVRC2012_val_00008430.JPEG",
+   "cos_on": 0.3342099246346903,
+   "cos_off": 0.08938392782418146,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03417042/ILSVRC2012_val_00022172.JPEG",
+   "cos_on": 0.31436438385034776,
+   "cos_off": 0.08423475636084315,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03417042/ILSVRC2012_val_00024560.JPEG",
+   "cos_on": 0.3074042158963238,
+   "cos_off": 0.07116487337861732,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03425413/ILSVRC2012_val_00000732.JPEG",
+   "cos_on": 0.3724411941171027,
+   "cos_off": 0.09385663932215034,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03425413/ILSVRC2012_val_00001432.JPEG",
+   "cos_on": 0.4006568363449115,
+   "cos_off": 0.10163219786506655,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03425413/ILSVRC2012_val_00004452.JPEG",
+   "cos_on": 0.37639463203248796,
+   "cos_off": 0.09087306481949253,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03425413/ILSVRC2012_val_00004860.JPEG",
+   "cos_on": 0.3578907875748684,
+   "cos_off": 0.08940693514624852,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03425413/ILSVRC2012_val_00007471.JPEG",
+   "cos_on": 0.3920306918213239,
+   "cos_off": 0.10291651620905344,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03445777/ILSVRC2012_val_00008161.JPEG",
+   "cos_on": 0.2811148395259597,
+   "cos_off": 0.0666653862757566,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03445777/ILSVRC2012_val_00009902.JPEG",
+   "cos_on": 0.31936824064367886,
+   "cos_off": 0.07697764792488838,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03445777/ILSVRC2012_val_00011431.JPEG",
+   "cos_on": 0.3596855463174913,
+   "cos_off": 0.09935279218157672,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03445777/ILSVRC2012_val_00011581.JPEG",
+   "cos_on": 0.3306551203018003,
+   "cos_off": 0.08444958199163234,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03445777/ILSVRC2012_val_00014102.JPEG",
+   "cos_on": 0.3561049701670851,
+   "cos_off": 0.0957466483079583,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03888257/ILSVRC2012_val_00001440.JPEG",
+   "cos_on": 0.30960747165985386,
+   "cos_off": 0.07828482389648399,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03888257/ILSVRC2012_val_00002990.JPEG",
+   "cos_on": 0.37202463900137284,
+   "cos_off": 0.08168748849394304,
+   "correct_on": false,
+   "correct_off": false
+  },
+  {
+   "file": "n03888257/ILSVRC2012_val_00006561.JPEG",
+   "cos_on": 0.3414405505827501,
+   "cos_off": 0.09575875550226538,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03888257/ILSVRC2012_val_00009370.JPEG",
+   "cos_on": 0.2972587553613712,
+   "cos_off": 0.07393483086597859,
+   "correct_on": true,
+   "correct_off": false
+  },
+  {
+   "file": "n03888257/ILSVRC2012_val_00010460.JPEG",
+   "cos_on": 0.3558309945834301,
+   "cos_off": 0.10680850348198713,
+   "correct_on": false,
+   "correct_off": false
+  }
+ ],
+ "seconds": 991.6
+}

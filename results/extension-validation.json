@@ -1,0 +1,171 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension-run-1/results.json": "9cec29250639d4cc883595c37756e42bd3e75ad6ac9de1026692f8ad9f2933df",
+  "PROTOCOL.md": "32e4bea11dff45aa08acbd6ae13602d481e6734ad3bc0cf932ea37bfe80a0bd8"
+ },
+ "cohort_image_digest": "17402bd15c427b4243f67f9c8fc1420e03e02679e926c4ad235ca40310da3a88",
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count is 50",
+   "ok": true,
+   "detail": "50 rows"
+  },
+  {
+   "name": "cohort membership and order match images 5 to 9 per class by sorted name",
+   "ok": true,
+   "detail": "50 of 50 positions match"
+  },
+  {
+   "name": "5 images per class",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no file repeats",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "targets equal the ImageNet-1K index of the class folder",
+   "ok": true,
+   "detail": "50 of 50"
+  },
+  {
+   "name": "12 blocks per row in every series",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every cosine distance lies in [0, 1]",
+   "ok": true,
+   "detail": "2400 values"
+  },
+  {
+   "name": "identity: GRN output distance equals fc2-input distance with GRN on",
+   "ok": true,
+   "detail": "600 of 600"
+  },
+  {
+   "name": "identity: block 1 GRN input with GRN on equals block 1 fc2 input with GRN off (no earlier GRN)",
+   "ok": true,
+   "detail": "50 of 50"
+  },
+  {
+   "name": "predictions are ImageNet-1K indices",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort record n=50, start 5, 5 per class",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_cos_on_minus_off recomputed matches reported",
+   "ok": true,
+   "detail": "recomputed mean 0.262274, CI 0.253547 to 0.271001"
+  },
+  {
+   "name": "mechanism_grn_out_minus_in recomputed matches reported",
+   "ok": true,
+   "detail": "recomputed mean 0.155455, CI 0.149764 to 0.161146"
+  },
+  {
+   "name": "top-1 counts and exact McNemar p recomputed match",
+   "ok": true,
+   "detail": "on 34 of 50, off 0 of 50, discordant 34, p 1.164e-10"
+  },
+  {
+   "name": "discordant-pair floor of 10 met",
+   "ok": true,
+   "detail": "34"
+  },
+  {
+   "name": "outcome label recomputed from PROTOCOL.md rules matches",
+   "ok": true,
+   "detail": "H1 diversity"
+  },
+  {
+   "name": "receipt return code 0 and its stdout summary equals results.json summary",
+   "ok": true,
+   "detail": "results/extension-run-1/receipt-1.json.gz"
+  },
+  {
+   "name": "results/extension-run.json outcome equals recomputed outcome",
+   "ok": true,
+   "detail": "H1 diversity"
+  },
+  {
+   "name": "weights sha256 at the pinned revision equals PROTOCOL value",
+   "ok": true,
+   "detail": "6389c2f5a427b01a"
+  },
+  {
+   "name": "class index table agrees with timm ImageNetInfo",
+   "ok": true,
+   "detail": "10 of 10 synsets"
+  },
+  {
+   "name": "all 50 cohort images readable and hashed",
+   "ok": true,
+   "detail": "cohort digest 17402bd15c427b4243f67f9c8fc1420e03e02679e926c4ad235ca40310da3a88"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 1 and 2",
+   "rejected": true
+  },
+  {
+   "name": "score change: one off-block distance plus 0.05",
+   "rejected": true
+  },
+  {
+   "name": "membership change: swap in a development-slice image",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one target changed",
+   "rejected": true
+  },
+  {
+   "name": "prediction flip: one correct GRN-on prediction made wrong",
+   "rejected": true
+  },
+  {
+   "name": "summary count edit",
+   "rejected": true
+  },
+  {
+   "name": "outcome label edit",
+   "rejected": true
+  },
+  {
+   "name": "drop one row",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.26227410400428064,
+  "primary_ci95": [
+   0.25354700841083566,
+   0.2710011995977256
+  ],
+  "primary_sd": 0.030707924541325832,
+  "mechanism_mean": 0.15545502889433765,
+  "mechanism_ci95": [
+   0.14976358177046617,
+   0.16114647601820914
+  ],
+  "top1_correct_on": 34,
+  "top1_correct_off": 0,
+  "discordant_on_only": 34,
+  "discordant_off_only": 0,
+  "mcnemar_p": 1.1641532182693481e-10,
+  "n": 50,
+  "outcome": "H1 diversity"
+ }
+}

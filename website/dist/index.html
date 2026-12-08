@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>GRN on and off in ConvNeXt V2 Atto</title>
+  <meta name="description" content="Does Global Response Normalization keep ConvNeXt V2 channels from collapsing? A small test on the released Atto checkpoint, with a case viewer over the measured images.">
+  <script type="module" crossorigin src="/convnext-grn-ablation/assets/main-U63ZmPFI.js"></script>
+  <link rel="stylesheet" crossorigin href="/convnext-grn-ablation/assets/main-B4FB_J6X.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">GRN block ladder</p>
+    <p class="masthead-note">An independent check of one ConvNeXt V2 claim</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-question">
+          <h1 id="q">Does Global Response Normalization keep ConvNeXt V2 channels from collapsing?</h1>
+          <p class="lede">The ConvNeXt V2 paper reports that a ConvNeXt pre-trained as a masked autoencoder loses feature diversity: many channels in a block end up carrying the same signal. Its fix is Global Response Normalization (GRN), a layer that rescales each channel by how strong it is compared with the others.</p>
+          <p class="lede">We asked a narrow version of that claim of the released Atto checkpoint: if GRN is switched off at inference, do the channels become more alike?</p>
+        </div>
+        <div class="hero-result card">
+          <h2>Our test: Atto fine-tuned checkpoint, GRN on and off, Imagenette images</h2>
+          <p class="figure-line"><span class="num on-ink">0.350</span> <span class="unit">GRN on</span> <span class="num off-ink">0.088</span> <span class="unit">GRN off</span></p>
+          <p>Mean channel cosine distance at the fc2 input, averaged over 12 blocks, over 50 Imagenette images. Higher means channels differ more. The paired change was 0.262 (95% CI 0.254 to 0.271).</p>
+          <p><strong>Control:</strong> the same model, weights and 50 images with GRN on. Only the two GRN parameter vectors differ between control and treatment. Top-1 on the 10 classes was 34 of 50 for the control and 0 of 50 with GRN off.</p>
+          <div id="saved-case" class="saved-case"></div>
+          <p><a class="button primary" href="#viewer">Open the case viewer</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: ConvNeXt V2 and feature collapse</h2>
+        <div class="two-col">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>ConvNeXt V2 pairs a convolutional network with masked-autoencoder pre-training (FCMAE): the network sees an image with most patches hidden and learns to fill them in. The authors found that this pre-training, applied to the original ConvNeXt block, makes many channels redundant, and they added GRN to each block to fix it.</p>
+          </div>
+          <div>
+            <h3>Its method in plain terms</h3>
+            <p>To measure redundancy, the paper takes the activations of every channel in a layer, flattens each into a vector and averages the pairwise cosine distance between channels. A distance near zero means the channels point the same way. Figure 4 of the paper plots this per layer for Base models on ImageNet-1K validation images, with ConvNeXt V2 FCMAE above ConvNeXt V1 FCMAE.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="repro-h">
+        <h2 id="repro-h">Reproduction check: Figure 4 ordering, Atto checkpoints, development slice of 50 images</h2>
+        <p>We measured the same distance after GELU with Atto checkpoints on 50 Imagenette development images (images 0 to 4 of each class), not on Base models with ImageNet-1K. In that setup V2 FCMAE averaged 0.104 over 12 blocks against 0.336 for the supervised V1 Atto checkpoint from timm, which is the reverse of the Base ordering in Figure 4.</p>
+        <p>The setups differ in model size, data, the V1 training recipe and the analysis code, which the paper does not release. We did not separate these causes, so this is a difference in setup, not evidence against the paper. A V1 FCMAE checkpoint is not released, so the paper's own comparison could not be rerun.</p>
+      </section>
+
+      <section aria-labelledby="ext-h">
+        <h2 id="ext-h">Extension: GRN switched off at inference, Atto fine-tuned checkpoint, evaluation cohort of 50 images</h2>
+        <dl class="pair-list">
+          <div><dt>Diversity at the fc2 input</dt><dd><span class="num">0.350</span> with GRN on, <span class="num">0.088</span> with GRN off, mean over 12 blocks and 50 images</dd></div>
+          <div><dt>Paired change</dt><dd>mean <span class="num">0.262</span>, 95% CI <span class="num">0.254</span> to <span class="num">0.271</span>; the registered target was a lower bound of at least <span class="num">0.02</span></dd></div>
+          <div><dt>Top-1 on the 10 classes</dt><dd><span class="num">34</span> of <span class="num">50</span> with GRN on, <span class="num">0</span> of <span class="num">50</span> off; all <span class="num">34</span> discordant pairs correct only with GRN on (exact McNemar p = <span class="num">1.2e-10</span>)</dd></div>
+          <div><dt>Across GRN itself, GRN on</dt><dd>output minus input distance <span class="num">0.155</span>, 95% CI <span class="num">0.150</span> to <span class="num">0.161</span></dd></div>
+        </dl>
+        <p>Switching GRN off means setting its gamma and beta to zero, which makes the layer pass its input through unchanged. The network was not retrained, so every later layer sees inputs it was never trained on. The accuracy collapse shows that this network depends on GRN; it does not show that the lost diversity causes the loss.</p>
+      </section>
+
+      <section id="viewer" aria-labelledby="viewer-h" tabindex="-1">
+        <h2 id="viewer-h">Case viewer: one image from the evaluation cohort, 12 blocks</h2>
+        <p>Pick an image, read its distance at each block, pin a second image to compare, and export the case as a file that the bundled checker can verify against the published data. The photographs are not bundled (ImageNet terms); the file name identifies each one in Imagenette.</p>
+        <div class="viewer">
+          <div class="controls">
+            <label for="case">Image</label>
+            <select id="case"></select>
+            <fieldset>
+              <legend>View</legend>
+              <label class="radio"><input type="radio" name="view" value="ablation" checked> fc2 input, GRN on and off</label>
+              <label class="radio"><input type="radio" name="view" value="mechanism"> GRN input and output, GRN on</label>
+            </fieldset>
+            <div class="button-row">
+              <button id="pin" type="button">Pin for comparison</button>
+              <button id="play" type="button">Play rungs</button>
+              <button id="pause" type="button">Pause</button>
+            </div>
+            <p id="playstate" class="muted" aria-live="polite">paused</p>
+            <button id="export" type="button" class="primary">Export case file</button>
+          </div>
+          <div class="evidence">
+            <div id="case-facts" class="case-facts" aria-live="polite"></div>
+            <figure>
+              <div id="ladder" class="scroll-region" role="region" aria-label="Block ladder chart" tabindex="0"></div>
+              <figcaption id="ladder-caption"></figcaption>
+            </figure>
+            <div id="compare" class="compare" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="more-h" class="disclosures">
+        <h2 id="more-h">Methods, limits and evidence</h2>
+        <details>
+          <summary>What we replicated, extended and built</summary>
+          <p><strong>Replicated:</strong> the paper's channel cosine distance analysis, at Atto size on 50 development images, outside tolerance as described in the reproduction check.</p>
+          <p><strong>Extended and measured:</strong> GRN on and off at inference in the fine-tuned Atto checkpoint on a separate evaluation cohort of 50 images, under a protocol sealed before the run.</p>
+          <p><strong>Application:</strong> the case viewer shows the measured per-block values for each image and exports a case file with its provenance.</p>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>Model: timm convnextv2_atto.fcmae_ft_in1k. Data: images 5 to 9 of each of the 10 Imagenette classes by sorted file name, 50 in total. For each block the channel cosine distance is computed at the fc2 input with GRN on, and again with GRN gamma and beta set to zero; the mechanism check compares GRN input and output in the same pass. The primary endpoint is the mean over 12 blocks of the on minus off change, with a paired t interval over 50 images.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>One model size (Atto), 10 Imagenette classes, and GRN made identity at inference without retraining. The accuracy collapse shows dependence on GRN, not that lost diversity causes it. There is no Base model, no ImageNet-1K validation, no model fine-tuned without GRN, and no V1 FCMAE comparison.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p>A separately implemented validator passed 21 of 21 checks and rejected 8 of 8 planted corruptions. A clean rerun matched 50 of 50 rows, with predictions exact and every cosine distance within 1e-6.</p>
+          <p id="provenance"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Woo, Debnath, Hu, Chen, Liu, Kweon and Xie, ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders, CVPR 2023, <a href="https://arxiv.org/abs/2301.00808v1">arXiv 2301.00808v1</a>.</p>
+          <p>Weights: timm convnextv2_atto.fcmae_ft_in1k on Hugging Face (CC BY-NC 4.0). Code read: <a href="https://github.com/facebookresearch/ConvNeXt-V2">facebookresearch/ConvNeXt-V2</a> (MIT) and <a href="https://github.com/huggingface/pytorch-image-models">timm</a> (Apache-2.0). Data: <a href="https://github.com/fastai/imagenette">Imagenette</a> (Apache-2.0 repository; images under ImageNet terms, not bundled here).</p>
+          <p>Design review used Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/convnext-grn-ablation">Source and supplied research evidence</a></p></body>
+</html>

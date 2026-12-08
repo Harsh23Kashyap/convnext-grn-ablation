@@ -1,0 +1,6 @@
+# structural numbers: arXiv id, publication year, license versions, cohort image positions
+2301
+2023
+4.0
+5
+9

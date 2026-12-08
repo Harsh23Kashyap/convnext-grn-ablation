@@ -1,0 +1,9 @@
+{
+ "slug": "convnext-grn-ablation",
+ "institution": "NYU",
+ "area": "computer vision: channel diversity under global response normalization in ConvNeXt V2",
+ "accent": "#776600",
+ "type_pairing": "Hoefler Text headings / Avenir Next text and labels / SF Mono figures",
+ "archetype": "block-ladder split: question and the paper's claim beside our GRN on and off result, case viewer below",
+ "signature": "twelve-rung block ladder: one rung per ConvNeXt block, an on and an off mark joined by a gap line"
+}

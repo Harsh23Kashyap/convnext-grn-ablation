@@ -1,0 +1,121 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With GRN on, the mean channel cosine distance at the fc2 input over 12 blocks was 0.350; with GRN gamma and beta set to zero it was 0.088, over 50 Imagenette images.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-1/results.json#/rows",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "0.350",
+    "0.088",
+    "12",
+    "50"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired change (GRN on minus off) had mean 0.262 and 95% CI 0.254 to 0.271 over 50 of 50 images; the registered target was a CI lower bound of at least 0.02.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-1/results.json#/summary/primary_cos_on_minus_off",
+    "PROTOCOL.md",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "0.262",
+    "0.254",
+    "0.271",
+    "50",
+    "0.02",
+    "95%"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Top-1 on the 10 classes fell from 34 of 50 with GRN on to 0 of 50 with GRN off; all 34 discordant pairs were correct only with GRN on (exact McNemar p = 1.2e-10).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-1/results.json#/summary/top1",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "10",
+    "34",
+    "50",
+    "0",
+    "1.2e-10"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "With GRN on, cosine distance at the GRN output minus that at the GRN input had mean 0.155 and 95% CI 0.150 to 0.161 over 50 images.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-1/results.json#/summary/mechanism_grn_out_minus_in",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "0.155",
+    "0.150",
+    "0.161",
+    "50",
+    "95%"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "A separately implemented validator passed 21 of 21 checks and rejected 8 of 8 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "21",
+    "8"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "A clean rerun matched 50 of 50 rows, with predictions exact and every cosine distance within 1e-6.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "50",
+    "1e-6"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On a 50-image development slice with Atto checkpoints, measured after GELU, V2 FCMAE averaged 0.104 over 12 blocks against 0.336 for supervised V1 Atto, the reverse of the Base ordering in Figure 4; model size, data, V1 recipe and analysis code all differ and were not separated.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline-dev/baseline-dev.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "50",
+    "0.104",
+    "12",
+    "0.336",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Scope: one model size (Atto), 10 Imagenette classes, and GRN made identity at inference without retraining; the accuracy collapse shows dependence on GRN, not that lost diversity causes it.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "FINDINGS.md"
+   ],
+   "display_values": [
+    "10"
+   ]
+  }
+ ]
+}
