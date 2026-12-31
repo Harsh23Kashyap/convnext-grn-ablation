@@ -22,7 +22,7 @@
     <div id="app">
       <section class="hero" aria-labelledby="q">
         <div class="hero-question">
-          <h1 id="q">What changes when ConvNeXt V2 runs without GRN?</h1>
+          <h1 id="q">How does ConvNeXt V2 behave with GRN switched off?</h1>
           <p class="lede">The ConvNeXt V2 paper reports that a ConvNeXt pre-trained as a masked autoencoder loses feature diversity: many channels in a block end up carrying the same signal. Its fix is Global Response Normalization (GRN), a layer that rescales each channel by how strong it is compared with the others.</p>
           <p class="lede">We asked a narrow version of that claim of the released Atto checkpoint: if GRN is switched off at inference, do the channels become more alike?</p>
         </div>
