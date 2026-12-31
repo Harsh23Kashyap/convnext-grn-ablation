@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>GRN on and off in ConvNeXt V2 Atto</title>
   <meta name="description" content="Does Global Response Normalization keep ConvNeXt V2 channels from collapsing? A small test on the released Atto checkpoint, with a case viewer over the measured images.">
@@ -19,13 +18,13 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <p>Couldn’t load the saved results. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app">
       <section class="hero" aria-labelledby="q">
         <div class="hero-question">
-          <h1 id="q">Does Global Response Normalization keep ConvNeXt V2 channels from collapsing?</h1>
+          <h1 id="q">What changes when ConvNeXt V2 runs without GRN?</h1>
           <p class="lede">The ConvNeXt V2 paper reports that a ConvNeXt pre-trained as a masked autoencoder loses feature diversity: many channels in a block end up carrying the same signal. Its fix is Global Response Normalization (GRN), a layer that rescales each channel by how strong it is compared with the others.</p>
           <p class="lede">We asked a narrow version of that claim of the released Atto checkpoint: if GRN is switched off at inference, do the channels become more alike?</p>
         </div>
@@ -135,5 +134,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders; not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/convnext-grn-ablation">Source and supplied research evidence</a></p></body>
+</body>
 </html>

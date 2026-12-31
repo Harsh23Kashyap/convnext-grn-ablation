@@ -1,5 +1,8 @@
 # GRN switched off at inference in ConvNeXt V2 Atto
 
+[Open the study and case explorer](https://harsh23kashyap.github.io/convnext-grn-ablation/)
+
+
 An independent study of ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders (Woo et al., CVPR 2023, arXiv 2301.00808v1).
 
 ## Question
