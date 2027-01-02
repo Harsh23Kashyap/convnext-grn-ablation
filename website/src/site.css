@@ -109,3 +109,9 @@ figcaption { color: var(--muted); font-size: 0.9375rem; margin-top: 0.5rem; max-
   .viewer .controls select { width: 100%; min-width: 0; min-height: 1.65em; }
   .viewer .controls select:focus-visible { outline-offset: -3px; }
 }
+
+@media (max-width: 760px) {
+  #ladder { aspect-ratio: auto; }
+  #ladder .compact-ladder { max-width: 29rem; }
+  #ladder .compact-ladder text { font-size: 14px; }
+}

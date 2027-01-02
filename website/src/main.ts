@@ -31,13 +31,18 @@ function series(c: Case, view: View): [number[], number[]] {
   return view === "ablation" ? [c.cos_on_blocks, c.cos_off_blocks] : [c.grn_in_out.map((p) => p[1]), c.grn_in_out.map((p) => p[0])];
 }
 
+const compactLadder = matchMedia("(max-width: 760px)");
+
 function ladder(d: Data, c: Case, pin: Case | undefined, view: View): string {
-  const W = 640, top = 28, row = 30, left = 84, right = 24, max = 0.5;
+  const compact = compactLadder.matches;
+  const W = compact ? 260 : 640;
+  const top = 28, row = compact ? 33 : 30;
+  const left = 84, right = 24, max = 0.5;
   const H = top + row * 12 + 28;
   const x = (v: number) => left + (Math.min(v, max) / max) * (W - left - right);
   const [hi, lo] = series(c, view);
   const pins = pin ? series(pin, view) : undefined;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ladder-title"><title id="ladder-title">Channel cosine distance per block for ${caseLabel(d, c)}</title>`;
+  let s = `<svg class="${compact ? "compact-ladder" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ladder-title"><title id="ladder-title">Channel cosine distance per block for ${caseLabel(d, c)}</title>`;
   for (const t of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) {
     s += `<line class="grid-line" x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 24}"/><text class="axis-label" x="${x(t)}" y="${H - 8}" text-anchor="middle">${t.toFixed(1)}</text>`;
   }
@@ -98,6 +103,7 @@ function render(d: Data): void {
   sel.value = state.file;
   document.querySelectorAll<HTMLInputElement>("input[name=view]").forEach((r) => (r.checked = r.value === state.view));
   const save = () => writePrefs(PREFS_KEY, state);
+  compactLadder.onchange = () => renderCase(d);
   sel.onchange = () => { state.file = sel.value; save(); renderCase(d); };
   document.querySelectorAll<HTMLInputElement>("input[name=view]").forEach((r) => (r.onchange = () => { state.view = r.value as View; save(); renderCase(d); }));
   $("#pin").onclick = () => { state.pinned = state.pinned ? "" : state.file; save(); renderCase(d); };
